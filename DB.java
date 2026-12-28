@@ -4,7 +4,7 @@ public class DB {
  static final String URL="jdbc:mysql://localhost:3306/employee_records?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
  static final String USER="root";
  // Set ERS_DB_PASSWORD in Windows, or enter your local password here.
- static final String PASSWORD=System.getenv().getOrDefault("ERS_DB_PASSWORD", "saddu@@786__");
+ static final String PASSWORD = System.getenv("ERS_DB_PASSWORD");
  static Connection get() throws SQLException {
   if(PASSWORD.equals("YOUR_MYSQL_PASSWORD")) throw new SQLException("Set your MySQL password in DB.java (PASSWORD) before running the application.");
   return DriverManager.getConnection(URL,USER,PASSWORD);
